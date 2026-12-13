@@ -1,6 +1,6 @@
 # Arbitre VAR symbolique — Projet KRR, groupe G4
 
-ECE Paris, MSc2 IA — cours *Knowledge Representation and Reasoning* (Rim Mazhoud Khouaja).
+ECE Paris, MSc2 IA — cours *Knowledge Representation and Reasoning*
 Philémon VITTET, Ines ZERDANI, Sidi HAMADI, Patrick YVAN EYIKE.
 
 Le système décide du hors-jeu et des cartons à partir des lois du jeu de l'IFAB (loi 11, loi 12, protocole VAR), et explique chaque décision.
