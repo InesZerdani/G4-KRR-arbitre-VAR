@@ -14,7 +14,6 @@ Le système décide du hors-jeu et des cartons à partir des lois du jeu de l'IF
 | `moteur/` | `moteur_var.py` | règles Datalog et moteur de chaînage avant avec explication |
 | `notebook/` | `G4_KRR_requetes_SPARQL.ipynb` | 3 requêtes SPARQL, sans et avec inférence (Colab) |
 | `ontologie/` | `G4_shapes.ttl` | forme SHACL de validation des fautes |
-| `docs/` | rapport et diapositives | PDF |
 
 ## Lancer
 
