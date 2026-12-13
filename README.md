@@ -26,7 +26,7 @@ Notebook : ouvrir `notebook/G4_KRR_requetes_SPARQL.ipynb` dans Google Colab et t
 
 Ontologie : ouvrir `ontologie/G4_arbitre_VAR.owl` dans Protégé 5.6, puis *Reasoner > HermiT > Start reasoner*.
 
-## Ce que montre l'inférence
+## Ce que nous montre l'inférence
 
 | Question | Sans inférence | RDFS | OWL RL |
 |---|---|---|---|
