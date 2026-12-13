@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KRR — Groupe G4 — Rendu 5 : ontologie de l'arbitre VAR symbolique
+     Philémon VITTET, Ines ZERDANI, Sidi HAMADI, Patrick YVAN EYIKE -->
+<rdf:RDF xmlns="http://ece.fr/krr/g4/var#"
+     xml:base="http://ece.fr/krr/g4/var"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+
+    <owl:Ontology rdf:about="http://ece.fr/krr/g4/var">
+        <rdfs:comment xml:lang="fr">Ontologie du projet G4 : arbitre VAR symbolique (lois 11 et 12 de l'IFAB, protocole VAR).</rdfs:comment>
+    </owl:Ontology>
+
+    <!-- ============================ RÔLES (5) ============================ -->
+
+    <owl:ObjectProperty rdf:about="http://ece.fr/krr/g4/var#commisePar">
+        <rdfs:domain rdf:resource="http://ece.fr/krr/g4/var#Faute"/>
+        <rdfs:range rdf:resource="http://ece.fr/krr/g4/var#Joueur"/>
+        <rdfs:comment xml:lang="fr">La faute est commise par ce joueur (Auteur en Datalog).</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://ece.fr/krr/g4/var#annihile">
+        <rdfs:domain rdf:resource="http://ece.fr/krr/g4/var#Faute"/>
+        <rdfs:range rdf:resource="http://ece.fr/krr/g4/var#OccasionDeButManifeste"/>
+        <rdfs:comment xml:lang="fr">La faute annihile cette occasion de but manifeste (règle 5).</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://ece.fr/krr/g4/var#commiseDans">
+        <rdfs:domain rdf:resource="http://ece.fr/krr/g4/var#Faute"/>
+        <rdfs:range rdf:resource="http://ece.fr/krr/g4/var#Zone"/>
+        <rdfs:comment xml:lang="fr">Lieu de la faute : dans ou hors de la surface.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://ece.fr/krr/g4/var#sanctionneePar">
+        <rdfs:domain rdf:resource="http://ece.fr/krr/g4/var#Faute"/>
+        <rdfs:range rdf:resource="http://ece.fr/krr/g4/var#Sanction"/>
+        <rdfs:comment xml:lang="fr">La faute est sanctionnée par ce carton.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- aRecu : chaîne de rôles  inverse(commisePar) o sanctionneePar ⊑ aRecu
+         « si j a commis une faute sanctionnée par un carton, j a reçu ce carton » -->
+    <owl:ObjectProperty rdf:about="http://ece.fr/krr/g4/var#aRecu">
+        <rdfs:domain rdf:resource="http://ece.fr/krr/g4/var#Joueur"/>
+        <rdfs:range rdf:resource="http://ece.fr/krr/g4/var#Sanction"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="http://ece.fr/krr/g4/var#commisePar"/>
+            </rdf:Description>
+            <rdf:Description rdf:about="http://ece.fr/krr/g4/var#sanctionneePar"/>
+        </owl:propertyChainAxiom>
+        <rdfs:comment xml:lang="fr">Le joueur a reçu ce carton. Déduit par la chaîne inverse(commisePar) o sanctionneePar.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- ===================== CONCEPTS PRIMITIFS (hiérarchie) ===================== -->
+
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#Joueur"/>
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#Attaquant">
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#Joueur"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#Defenseur">
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#Joueur"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#Gardien">
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#Defenseur"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#Action"/>
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#Faute">
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#Action"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#OccasionDeButManifeste"/>
+
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#Zone"/>
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#ZoneSurface">
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#Zone"/>
+        <owl:disjointWith rdf:resource="http://ece.fr/krr/g4/var#ZoneHorsSurface"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#ZoneHorsSurface">
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#Zone"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#Sanction"/>
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#CartonJaune">
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#Sanction"/>
+        <owl:disjointWith rdf:resource="http://ece.fr/krr/g4/var#CartonRouge"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#CartonRouge">
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#Sanction"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#CartonRougeDirect">
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#CartonRouge"/>
+        <owl:disjointWith rdf:resource="http://ece.fr/krr/g4/var#RougeDeuxJaunes"/>
+    </owl:Class>
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#RougeDeuxJaunes">
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#CartonRouge"/>
+        <rdfs:comment xml:lang="fr">Exclusion par second jaune : ce n'est pas un rouge direct (remarque 4).</rdfs:comment>
+    </owl:Class>
+
+    <!-- ============================ DÉFINITIONS (≡) ============================ -->
+
+    <!-- D1  FauteDOGSO ≡ Faute ⊓ ∃annihile.OccasionDeButManifeste   (règle 5) -->
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#FauteDOGSO">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://ece.fr/krr/g4/var#Faute"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://ece.fr/krr/g4/var#annihile"/>
+                        <owl:someValuesFrom rdf:resource="http://ece.fr/krr/g4/var#OccasionDeButManifeste"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- D2  FauteDOGSOHorsSurface ≡ FauteDOGSO ⊓ ∃commiseDans.ZoneHorsSurface
+         C6  FauteDOGSOHorsSurface ⊑ ∃sanctionneePar.CartonRougeDirect   (règle 6) -->
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#FauteDOGSOHorsSurface">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://ece.fr/krr/g4/var#FauteDOGSO"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://ece.fr/krr/g4/var#commiseDans"/>
+                        <owl:someValuesFrom rdf:resource="http://ece.fr/krr/g4/var#ZoneHorsSurface"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://ece.fr/krr/g4/var#sanctionneePar"/>
+                <owl:someValuesFrom rdf:resource="http://ece.fr/krr/g4/var#CartonRougeDirect"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <!-- FauteRevisableVAR : concept PRIMITIF (test du retournement).
+         « Une faute sanctionnée par un rouge direct est révisable par le VAR » : vrai.
+         Retournée : « une faute révisable par le VAR est sanctionnée par un rouge direct ? » : faux
+         (un penalty, un but, une erreur d'identité sont aussi révisables). Donc ⊑, pas ≡.
+         A3  Faute ⊓ ∃sanctionneePar.CartonRougeDirect ⊑ FauteRevisableVAR   (règle 10c) -->
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#FauteRevisableVAR">
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#Faute"/>
+    </owl:Class>
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://ece.fr/krr/g4/var#Faute"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://ece.fr/krr/g4/var#sanctionneePar"/>
+                <owl:someValuesFrom rdf:resource="http://ece.fr/krr/g4/var#CartonRougeDirect"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://ece.fr/krr/g4/var#FauteRevisableVAR"/>
+    </owl:Class>
+
+    <!-- D3  JoueurExclu ≡ Joueur ⊓ ∃aRecu.CartonRouge -->
+    <owl:Class rdf:about="http://ece.fr/krr/g4/var#JoueurExclu">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://ece.fr/krr/g4/var#Joueur"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://ece.fr/krr/g4/var#aRecu"/>
+                        <owl:someValuesFrom rdf:resource="http://ece.fr/krr/g4/var#CartonRouge"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+
+    <!-- ============================ ABox (10 individus) ============================ -->
+
+    <owl:NamedIndividual rdf:about="http://ece.fr/krr/g4/var#a9">
+        <rdf:type rdf:resource="http://ece.fr/krr/g4/var#Attaquant"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://ece.fr/krr/g4/var#d4">
+        <rdf:type rdf:resource="http://ece.fr/krr/g4/var#Defenseur"/>
+        <!-- d4 avait déjà un jaune : le jaune de f1 est son second jaune -->
+        <rdf:type>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://ece.fr/krr/g4/var#aRecu"/>
+                <owl:someValuesFrom rdf:resource="http://ece.fr/krr/g4/var#RougeDeuxJaunes"/>
+            </owl:Restriction>
+        </rdf:type>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://ece.fr/krr/g4/var#d5">
+        <rdf:type rdf:resource="http://ece.fr/krr/g4/var#Defenseur"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://ece.fr/krr/g4/var#occ1">
+        <rdf:type rdf:resource="http://ece.fr/krr/g4/var#OccasionDeButManifeste"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://ece.fr/krr/g4/var#occ2">
+        <rdf:type rdf:resource="http://ece.fr/krr/g4/var#OccasionDeButManifeste"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://ece.fr/krr/g4/var#surface">
+        <rdf:type rdf:resource="http://ece.fr/krr/g4/var#ZoneSurface"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="http://ece.fr/krr/g4/var#horsSurface">
+        <rdf:type rdf:resource="http://ece.fr/krr/g4/var#ZoneHorsSurface"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://ece.fr/krr/g4/var#jaune1">
+        <rdf:type rdf:resource="http://ece.fr/krr/g4/var#CartonJaune"/>
+    </owl:NamedIndividual>
+
+    <!-- f1 : d4 tacle a9 dans la surface, en jouant le ballon -> jaune (exemple de la fiche) -->
+    <owl:NamedIndividual rdf:about="http://ece.fr/krr/g4/var#f1">
+        <rdf:type rdf:resource="http://ece.fr/krr/g4/var#Faute"/>
+        <commisePar rdf:resource="http://ece.fr/krr/g4/var#d4"/>
+        <annihile rdf:resource="http://ece.fr/krr/g4/var#occ1"/>
+        <commiseDans rdf:resource="http://ece.fr/krr/g4/var#surface"/>
+        <sanctionneePar rdf:resource="http://ece.fr/krr/g4/var#jaune1"/>
+    </owl:NamedIndividual>
+
+    <!-- f2 : d5 fauche a9 hors de la surface, a9 partait seul au but. Aucun carton écrit. -->
+    <owl:NamedIndividual rdf:about="http://ece.fr/krr/g4/var#f2">
+        <rdf:type rdf:resource="http://ece.fr/krr/g4/var#Faute"/>
+        <commisePar rdf:resource="http://ece.fr/krr/g4/var#d5"/>
+        <annihile rdf:resource="http://ece.fr/krr/g4/var#occ2"/>
+        <commiseDans rdf:resource="http://ece.fr/krr/g4/var#horsSurface"/>
+    </owl:NamedIndividual>
+
+    <owl:AllDifferent>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://ece.fr/krr/g4/var#a9"/>
+            <rdf:Description rdf:about="http://ece.fr/krr/g4/var#d4"/>
+            <rdf:Description rdf:about="http://ece.fr/krr/g4/var#d5"/>
+        </owl:distinctMembers>
+    </owl:AllDifferent>
+
+</rdf:RDF>

@@ -1,0 +1,10 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix var: <http://ece.fr/krr/g4/var#> .
+var:FauteShape a sh:NodeShape ;
+    sh:targetClass var:Faute ;
+    sh:property [ sh:path var:commisePar ;  sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "Une faute doit avoir exactement un auteur." ] ;
+    sh:property [ sh:path var:commiseDans ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "Une faute doit avoir exactement une zone." ] ;
+    sh:property [ sh:path var:sanctionneePar ; sh:minCount 1 ;
+                  sh:message "Aucune sanction n'est écrite pour cette faute." ] .

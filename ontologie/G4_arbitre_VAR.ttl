@@ -1,0 +1,151 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix var: <http://ece.fr/krr/g4/var#> .
+
+<http://ece.fr/krr/g4/var> a owl:Ontology ;
+    rdfs:comment "Ontologie du projet G4 : arbitre VAR symbolique (lois 11 et 12 de l'IFAB, protocole VAR)."@fr .
+
+var:FauteDOGSOHorsSurface a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty var:sanctionneePar ;
+            owl:someValuesFrom var:CartonRougeDirect ] ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( var:FauteDOGSO [ a owl:Restriction ;
+                        owl:onProperty var:commiseDans ;
+                        owl:someValuesFrom var:ZoneHorsSurface ] ) ] .
+
+var:Gardien a owl:Class ;
+    rdfs:subClassOf var:Defenseur .
+
+var:JoueurExclu a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( var:Joueur [ a owl:Restriction ;
+                        owl:onProperty var:aRecu ;
+                        owl:someValuesFrom var:CartonRouge ] ) ] .
+
+var:f1 a var:Faute,
+        owl:NamedIndividual ;
+    var:annihile var:occ1 ;
+    var:commiseDans var:surface ;
+    var:commisePar var:d4 ;
+    var:sanctionneePar var:jaune1 .
+
+var:f2 a var:Faute,
+        owl:NamedIndividual ;
+    var:annihile var:occ2 ;
+    var:commiseDans var:horsSurface ;
+    var:commisePar var:d5 .
+
+var:Action a owl:Class .
+
+var:Attaquant a owl:Class ;
+    rdfs:subClassOf var:Joueur .
+
+var:CartonJaune a owl:Class ;
+    rdfs:subClassOf var:Sanction ;
+    owl:disjointWith var:CartonRouge .
+
+var:FauteDOGSO a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( var:Faute [ a owl:Restriction ;
+                        owl:onProperty var:annihile ;
+                        owl:someValuesFrom var:OccasionDeButManifeste ] ) ] .
+
+var:FauteRevisableVAR a owl:Class ;
+    rdfs:subClassOf var:Faute .
+
+var:ZoneSurface a owl:Class ;
+    rdfs:subClassOf var:Zone ;
+    owl:disjointWith var:ZoneHorsSurface .
+
+var:a9 a var:Attaquant,
+        owl:NamedIndividual .
+
+var:annihile a owl:ObjectProperty ;
+    rdfs:comment "La faute annihile cette occasion de but manifeste (règle 5)."@fr ;
+    rdfs:domain var:Faute ;
+    rdfs:range var:OccasionDeButManifeste .
+
+var:commiseDans a owl:ObjectProperty ;
+    rdfs:comment "Lieu de la faute : dans ou hors de la surface."@fr ;
+    rdfs:domain var:Faute ;
+    rdfs:range var:Zone .
+
+var:commisePar a owl:ObjectProperty ;
+    rdfs:comment "La faute est commise par ce joueur (Auteur en Datalog)."@fr ;
+    rdfs:domain var:Faute ;
+    rdfs:range var:Joueur .
+
+var:horsSurface a var:ZoneHorsSurface,
+        owl:NamedIndividual .
+
+var:jaune1 a var:CartonJaune,
+        owl:NamedIndividual .
+
+var:occ1 a var:OccasionDeButManifeste,
+        owl:NamedIndividual .
+
+var:occ2 a var:OccasionDeButManifeste,
+        owl:NamedIndividual .
+
+var:surface a var:ZoneSurface,
+        owl:NamedIndividual .
+
+var:CartonRougeDirect a owl:Class ;
+    rdfs:subClassOf var:CartonRouge ;
+    owl:disjointWith var:RougeDeuxJaunes .
+
+var:RougeDeuxJaunes a owl:Class ;
+    rdfs:comment "Exclusion par second jaune : ce n'est pas un rouge direct (remarque 4)."@fr ;
+    rdfs:subClassOf var:CartonRouge .
+
+var:aRecu a owl:ObjectProperty ;
+    rdfs:comment "Le joueur a reçu ce carton. Déduit par la chaîne inverse(commisePar) o sanctionneePar."@fr ;
+    rdfs:domain var:Joueur ;
+    rdfs:range var:Sanction ;
+    owl:propertyChainAxiom ( [ owl:inverseOf var:commisePar ] var:sanctionneePar ) .
+
+var:d4 a [ a owl:Restriction ;
+            owl:onProperty var:aRecu ;
+            owl:someValuesFrom var:RougeDeuxJaunes ],
+        var:Defenseur,
+        owl:NamedIndividual .
+
+var:d5 a var:Defenseur,
+        owl:NamedIndividual .
+
+var:Defenseur a owl:Class ;
+    rdfs:subClassOf var:Joueur .
+
+var:Zone a owl:Class .
+
+var:ZoneHorsSurface a owl:Class ;
+    rdfs:subClassOf var:Zone .
+
+var:sanctionneePar a owl:ObjectProperty ;
+    rdfs:comment "La faute est sanctionnée par ce carton."@fr ;
+    rdfs:domain var:Faute ;
+    rdfs:range var:Sanction .
+
+var:CartonRouge a owl:Class ;
+    rdfs:subClassOf var:Sanction .
+
+var:OccasionDeButManifeste a owl:Class .
+
+var:Sanction a owl:Class .
+
+var:Joueur a owl:Class .
+
+var:Faute a owl:Class ;
+    rdfs:subClassOf var:Action .
+
+[] a owl:Class ;
+    rdfs:subClassOf var:FauteRevisableVAR ;
+    owl:intersectionOf ( var:Faute [ a owl:Restriction ;
+                owl:onProperty var:sanctionneePar ;
+                owl:someValuesFrom var:CartonRougeDirect ] ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( var:a9 var:d4 var:d5 ) .
+
